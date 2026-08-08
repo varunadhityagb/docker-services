@@ -1,0 +1,20 @@
+services:
+  browser:
+    image: selenium/standalone-chrome:latest
+    ports:
+      - "4444:4444"  # Selenium WebDriver port
+      - "7900:7900"  # VNC web interface (noVNC)
+      - "5900:5900"  # VNC port
+    environment:
+      - SE_SCREEN_WIDTH=1600
+      - SE_SCREEN_HEIGHT=900
+      - SE_VNC_PASSWORD=igotvncsetup
+      - SE_NODE_MAX_SESSIONS=10
+    volumes:
+      - browser_data:/home/seluser/Downloads
+      - /dev/shm:/dev/shm  # Shared memory for better performance
+    restart: unless-stopped
+    shm_size: 2gb
+
+volumes:
+  browser_data:

@@ -1,0 +1,23 @@
+services:
+  code-server:
+    image: codercom/code-server:4.118.0-39
+    container_name: code-server
+
+    environment:
+      - DOCKER_USER=${USER}
+      - PASSWORD=${PASSWORD}
+
+    volumes:
+      - ./config:/config
+      - /home/varunadhityagb:/home/coder/workspace
+
+    ports:
+      - "8080:8080"
+
+    restart: unless-stopped
+
+    networks:
+      - code-server
+
+networks:
+  code-server:

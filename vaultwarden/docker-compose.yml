@@ -1,0 +1,27 @@
+name: vaultwarden
+services:
+    vaultwarden:
+        cpu_shares: 90
+        command: []
+        container_name: vaultwarden
+        deploy:
+            resources:
+                limits:
+                    memory: "16677601280"
+                reservations:
+                    memory: "268435456"
+        hostname: vaultwarden
+        image: vaultwarden/server:1.32.7
+        network_mode: bridge
+        ports:
+            - target: 80
+              published: "10380"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: ./data
+              target: /data
+networks:
+    default:
+        name: vaultwarden_default
